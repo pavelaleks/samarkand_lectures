@@ -34,6 +34,7 @@ const RESOURCES = [
   { to: '/courses/digital-humanities/cabinet', label: '★ Кабинет магистранта: литература по теме → Word', strong: true },
   { to: '/courses/digital-humanities/demo/corpus/bunin-temnye-allei', label: 'Корпус: Бунин, «Тёмные аллеи»' },
   { to: '/courses/digital-humanities/demo/corpus/chekhov-rasskazy', label: 'Корпус: Чехов, рассказы' },
+  { to: '/courses/digital-humanities/iter-sibiricum', label: '★ Iter Sibiricum: травелоги о Сибири, 109 книг', strong: true },
   { to: '/courses/digital-humanities/passport', label: 'Шаблон «Методологический паспорт»' },
   { to: '/courses/digital-humanities/demo/lit-search', label: 'Поиск статей по теме' },
   { to: '/courses/digital-humanities/demo/intertext', label: 'Интертекстуальный анализ' },

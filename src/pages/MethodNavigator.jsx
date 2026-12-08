@@ -10,6 +10,7 @@ import {
   methodById,
 } from '../data/dhMethods'
 import demos from '../data/demos.json'
+import { IS_FOR_METHOD, isLink } from '../data/iterSibiricum'
 
 const ACCENT = {
   slate: 'border-l-slate-400 dark:border-l-slate-500',
@@ -116,6 +117,20 @@ function MethodCard({ m, open, onToggle, highlighted }) {
               {m.defense}
             </p>
           </div>
+
+          {IS_FOR_METHOD[m.id] && (
+            <p className="text-sm text-gray-700 dark:text-gray-300 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 px-4 py-3">
+              <span className="font-semibold">В настоящем проекте: </span>
+              {IS_FOR_METHOD[m.id].text} —{' '}
+              <a href={isLink(IS_FOR_METHOD[m.id].hash)} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-700 dark:text-teal-300 hover:underline">
+                Iter Sibiricum ↗
+              </a>{' '}
+              ·{' '}
+              <Link to="/courses/digital-humanities/iter-sibiricum" className="text-teal-700 dark:text-teal-300 hover:underline">
+                задания
+              </Link>
+            </p>
+          )}
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {m.lectures.map((l) => (

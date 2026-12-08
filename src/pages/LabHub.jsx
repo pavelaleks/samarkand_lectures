@@ -122,6 +122,22 @@ export default function LabHub() {
 
       <section className="mb-12">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Корпуса и карты</h2>
+        <Link
+          to="/courses/digital-humanities/iter-sibiricum"
+          className="group mb-4 flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl border-2 border-teal-400 dark:border-teal-600 bg-gradient-to-br from-teal-50 to-sky-50 dark:from-teal-950/30 dark:to-sky-950/10 p-5 sm:p-6 hover:shadow-xl transition-all"
+        >
+          <div className="flex-1">
+            <p className="text-xs font-bold uppercase tracking-wide text-teal-800 dark:text-teal-200 mb-1">
+              Исследовательский корпус · открытые данные · Colab
+            </p>
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-1">Iter Sibiricum</h3>
+            <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+              109 европейских травелогов о Сибири (1802–1930) на 10 языках: конкорданс, карточки народов, атлас маршрутов,
+              сети связей. Методы курса в настоящем проекте + 5 заданий и данные для Colab.
+            </p>
+          </div>
+          <span className="font-semibold text-teal-900 dark:text-teal-100 group-hover:underline shrink-0">Открыть →</span>
+        </Link>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <SmallCard
             to="/courses/digital-humanities/demo/corpus/bunin-temnye-allei"
