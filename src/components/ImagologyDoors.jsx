@@ -38,6 +38,7 @@ const STANDS = [
   { href: 'karta.html', label: 'Карта взгляда' },
   { href: 'galereya.html', label: 'Галерея образов Востока' },
   { href: 'practicum.html#dosye', label: '★ Досье одного образа', strong: true },
+  { url: 'https://iter-sibiricum.ru/', label: 'Iter Sibiricum: европейцы о народах Сибири ↗' },
 ]
 
 export default function ImagologyDoors() {
@@ -70,8 +71,9 @@ export default function ImagologyDoors() {
         <span className="font-semibold text-gray-500 dark:text-gray-400 mr-1">Стенды:</span>
         {STANDS.map((s) => (
           <a
-            key={s.href}
-            href={`${LAB}${s.href}`}
+            key={s.href || s.url}
+            href={s.url || `${LAB}${s.href}`}
+            {...(s.url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             className={`px-3 py-1.5 rounded-full border hover:border-blue-400 ${
               s.strong
                 ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/30 text-amber-950 dark:text-amber-100 font-semibold'

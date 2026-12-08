@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { LabReportProvider } from '../lab/LabReportContext'
 import { PAIRS, STAND_TO_METHOD, colabUrl, methodById } from '../data/dhMethods'
+import { IS_FOR_METHOD, isLink } from '../data/iterSibiricum'
 
 export default function LabShell({ work, children, courseSlug = 'digital-humanities' }) {
   const method = methodById(STAND_TO_METHOD[work.slug])
@@ -58,6 +59,20 @@ export default function LabShell({ work, children, courseSlug = 'digital-humanit
                 Карточка метода: как написать в диссертации →
               </Link>
             </div>
+            {IS_FOR_METHOD[method.id] && (
+              <p className="mt-4 text-sm text-gray-700 dark:text-gray-300">
+                <span className="font-semibold">Тот же метод в исследовательском проекте: </span>
+                {IS_FOR_METHOD[method.id].text} —{' '}
+                <a
+                  href={isLink(IS_FOR_METHOD[method.id].hash)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                >
+                  Iter Sibiricum ↗
+                </a>
+              </p>
+            )}
           </aside>
         )}
       </div>
