@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import LectureCard from '../components/LectureCard'
 import DhDoors from '../components/DhDoors'
 import ImagologyDoors from '../components/ImagologyDoors'
+import DhGrantNote from '../components/DhGrantNote'
 import coursesData from '../data/courses.json'
 import lecturesIndex from '../data/lectures.json'
 
@@ -82,6 +83,7 @@ export default function CoursePage() {
           {course.descriptionEn}
         </p>
 
+        {slug === 'digital-humanities' && <DhGrantNote className="mb-6" />}
         {slug === 'digital-humanities' && <DhDoors />}
         {slug === 'imagology' && <ImagologyDoors />}
       </motion.div>

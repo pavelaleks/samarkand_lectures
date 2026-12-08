@@ -1,6 +1,10 @@
+import { useLocation } from 'react-router-dom'
 import { YM_ID } from '../config/analytics'
+import DhGrantNote from './DhGrantNote'
 
 export default function Footer() {
+  const { pathname } = useLocation()
+  const isDh = pathname.startsWith('/courses/digital-humanities')
   return (
     <footer className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-lg border-t border-gray-200 dark:border-gray-700 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -37,6 +41,7 @@ export default function Footer() {
           <div className="text-center text-xs text-gray-500 dark:text-gray-500 pt-2 border-t border-gray-200 dark:border-gray-700">
             <p>© {new Date().getFullYear()} Самаркандский государственный университет им. Шарофа Рашидова</p>
             <p className="mt-1">Профессор Павел Викторович Алексеев</p>
+            {isDh && <DhGrantNote variant="inline" className="mt-2 max-w-3xl mx-auto" />}
             {YM_ID > 0 && <p className="mt-1 text-xs opacity-80">Сайт использует Яндекс Метрику для обезличенной статистики посещений.</p>}
           </div>
         </div>

@@ -950,9 +950,14 @@ files.download("my_app.py")
 NB["Para14_Streamlit_s_nulya.ipynb"] = cells14
 
 
+GRANT = md("""
+---
+*Материалы курса разработаны при поддержке гранта Российского научного фонда, проект № [25-28-20397](https://rscf.ru/project/25-28-20397/) «Межнациональные отношения в Сибири в рецепции европейских путешественников конца XIX – начала XX вв.».*
+""")
+
 for name, cells in NB.items():
     nb = {
-        "cells": __import__("copy").deepcopy(cells),
+        "cells": __import__("copy").deepcopy(cells) + [__import__("copy").deepcopy(GRANT)],
         "metadata": {
             "colab": {"provenance": [], "toc_visible": True},
             "kernelspec": {"display_name": "Python 3", "name": "python3"},
